@@ -1,0 +1,445 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+/* ==========================================
+   SMARTCAMPUS – STAKEHOLDER BENTO SECTION
+========================================== */
+
+.sc-bento-section {
+    padding: 85px 20px;
+    background: #f5f8ff;
+    overflow: hidden;
+}
+
+.sc-bento-container {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+/* HEADING */
+
+.sc-bento-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 42px;
+}
+
+.sc-bento-heading span {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #155eef;
+    background: #e7efff;
+    padding: 7px 12px;
+    border-radius: 20px;
+}
+
+.sc-bento-heading h2 {
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.2;
+    font-weight: 750;
+    letter-spacing: -1px;
+    color: #15233d;
+    margin: 18px 0 12px;
+}
+
+.sc-bento-heading p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #78869c;
+    margin: 0;
+}
+
+/* BENTO GRID */
+
+.sc-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 14px;
+}
+
+/* BENTO CARDS */
+
+.sc-bento-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 205px;
+    padding: 23px;
+    border: 1px solid rgba(30, 55, 100, 0.08);
+    border-radius: 15px;
+    text-decoration: none !important;
+    overflow: hidden;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.sc-bento-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(30, 60, 110, .09);
+}
+
+.sc-bento-card:nth-child(1) {
+    grid-column: span 7;
+}
+
+.sc-bento-card:nth-child(2) {
+    grid-column: span 5;
+}
+
+.sc-bento-card:nth-child(3),
+.sc-bento-card:nth-child(4),
+.sc-bento-card:nth-child(5) {
+    grid-column: span 4;
+}
+
+.sc-bento-card:nth-child(6) {
+    grid-column: span 12;
+    min-height: 190px;
+}
+
+/* CARD COLOURS */
+
+.sc-bento-principal {
+    background: #eaf1ff;
+}
+
+.sc-bento-iqac {
+    background: #f0edff;
+}
+
+.sc-bento-hod {
+    background: #e9f7f3;
+}
+
+.sc-bento-faculty {
+    background: #fff3e7;
+}
+
+.sc-bento-admin {
+    background: #edf2f7;
+}
+
+.sc-bento-tpo {
+    background: #e9f0ff;
+}
+
+/* TOP LABEL */
+
+.sc-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sc-card-top span {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    color: #2456b5;
+}
+
+.sc-card-top i {
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,.65);
+    color: #2456b5;
+    font-size: 13px;
+    transition: .3s ease;
+}
+
+.sc-bento-card:hover .sc-card-top i {
+    background: #155eef;
+    color: #fff;
+    transform: rotate(45deg);
+}
+
+/* CARD TEXT */
+
+.sc-bento-card h3 {
+    font-size: 17px;
+    font-weight: 750;
+    color: #172943;
+    margin: 15px 0 8px;
+}
+
+.sc-bento-card p {
+    font-size: 11px;
+    line-height: 1.7;
+    color: #718096;
+    max-width: 380px;
+    margin-bottom: 12px;
+}
+
+/* FEATURE TAGS */
+
+.sc-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.sc-card-tags span {
+    background: rgba(255,255,255,.75);
+    color: #4c5d75;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 20px;
+    padding: 5px 8px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+/* CARD LINK */
+
+.sc-card-link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #315bb2;
+    font-size: 10px;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+.sc-card-link i {
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .sc-bento-section {
+        padding: 60px 16px;
+    }
+
+    .sc-bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 11px;
+    }
+
+    .sc-bento-card:nth-child(n) {
+        grid-column: span 1;
+        min-height: 210px;
+        padding: 17px;
+    }
+
+    .sc-bento-card:nth-child(1),
+    .sc-bento-card:nth-child(6) {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 480px) {
+    .sc-bento-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sc-bento-card:nth-child(n) {
+        grid-column: span 1;
+        min-height: 190px;
+    }
+
+    .sc-bento-heading h2 br {
+        display: none;
+    }
+}
+</style>
+
+<section class="sc-bento-section">
+    <div class="sc-bento-container">
+
+        <!-- SECTION HEADING -->
+        <div class="sc-bento-heading">
+            <span>BUILT FOR YOUR CAMPUS</span>
+
+            <h2>
+                Every Role Has a Smarter Way to<br>
+                Work.
+            </h2>
+
+            <p>
+                A connected campus starts with giving every stakeholder
+                the right tools, information and visibility.
+            </p>
+        </div>
+
+        <!-- BENTO CARDS -->
+        <div class="sc-bento-grid">
+
+            <!-- 01 PRINCIPAL -->
+            <a href="#role-principals"
+               class="sc-bento-card sc-bento-principal">
+
+                <div class="sc-card-top">
+                    <span>01 / LEADERSHIP</span>
+                    <i class="bi bi-arrow-up-right"></i>
+                </div>
+
+                <div>
+                    <h3>Principal & Management</h3>
+
+                    <p>
+                        Get a complete institutional overview and make
+                        informed strategic decisions.
+                    </p>
+
+                    <div class="sc-card-tags">
+                        <span>Institutional Overview</span>
+                        <span>Strategic Planning</span>
+                        <span>Governance</span>
+                        <span>Analytics</span>
+                    </div>
+                </div>
+
+                <div class="sc-card-link">
+                    <i class="bi bi-arrow-right-circle"></i>
+                    Principal and Management
+                </div>
+            </a>
+
+            <!-- 02 IQAC -->
+            <a href="#role-iqac"
+               class="sc-bento-card sc-bento-iqac">
+
+                <div class="sc-card-top">
+                    <span>02 / QUALITY</span>
+                    <i class="bi bi-arrow-up-right"></i>
+                </div>
+
+                <div>
+                    <h3>IQAC Coordinator</h3>
+
+                    <p>
+                        Organise accreditation evidence and monitor
+                        NAAC and NBA progress.
+                    </p>
+
+                    <div class="sc-card-tags">
+                        <span>Evidence Management</span>
+                        <span>Criteria Tracking</span>
+                        <span>Reports</span>
+                    </div>
+                </div>
+
+                <div class="sc-card-link">
+                    <i class="bi bi-arrow-right-circle"></i>
+                    IQAC Coordinator
+                </div>
+            </a>
+
+            <!-- 03 HOD -->
+            <a href="#role-hods"
+               class="sc-bento-card sc-bento-hod">
+
+                <div class="sc-card-top">
+                    <span>03 / DEPARTMENTS</span>
+                    <i class="bi bi-arrow-up-right"></i>
+                </div>
+
+                <div>
+                    <h3>HOD & Department Heads</h3>
+
+                    <p>
+                        Coordinate faculty, manage department records
+                        and monitor academic activities.
+                    </p>
+                </div>
+
+                <div class="sc-card-link">
+                    <i class="bi bi-arrow-right-circle"></i>
+                    Department Heads
+                </div>
+            </a>
+
+            <!-- 04 FACULTY -->
+            <a href="#role-faculty"
+               class="sc-bento-card sc-bento-faculty">
+
+                <div class="sc-card-top">
+                    <span>04 / TEACHING</span>
+                    <i class="bi bi-arrow-up-right"></i>
+                </div>
+
+                <div>
+                    <h3>Faculty Members</h3>
+
+                    <p>
+                        Manage academic submissions, achievements
+                        and teaching activities.
+                    </p>
+                </div>
+
+                <div class="sc-card-link">
+                    <i class="bi bi-arrow-right-circle"></i>
+                    Faculty Members
+                </div>
+            </a>
+
+            <!-- 05 ADMIN -->
+            <a href="#role-admin"
+               class="sc-bento-card sc-bento-admin">
+
+                <div class="sc-card-top">
+                    <span>05 / OPERATIONS</span>
+                    <i class="bi bi-arrow-up-right"></i>
+                </div>
+
+                <div>
+                    <h3>Administrative Staff</h3>
+
+                    <p>
+                        Simplify institutional records, administrative
+                        tasks and student support.
+                    </p>
+                </div>
+
+                <div class="sc-card-link">
+                    <i class="bi bi-arrow-right-circle"></i>
+                    Administrative Staff
+                </div>
+            </a>
+
+            <!-- 06 TPO -->
+            <a href="#role-tpos"
+               class="sc-bento-card sc-bento-tpo">
+
+                <div class="sc-card-top">
+                    <span>06 / CAREER DEVELOPMENT</span>
+                    <i class="bi bi-arrow-up-right"></i>
+                </div>
+
+                <div>
+                    <h3>TPO & Placement Cell</h3>
+
+                    <p>
+                        Manage placement drives, recruiter information,
+                        student offers and Criterion 5.2 reports.
+                    </p>
+
+                    <div class="sc-card-tags">
+                        <span>Placement Drives</span>
+                        <span>Company Directory</span>
+                        <span>Offer Tracking</span>
+                        <span>NAAC Reports</span>
+                    </div>
+                </div>
+
+                <div class="sc-card-link">
+                    <i class="bi bi-arrow-right-circle"></i>
+                    Placement Cell
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
